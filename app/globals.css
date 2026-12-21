@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-snow: 250 249 246;   /* text */
+  --c-forest: 11 36 26;    /* panels / deepest green */
+  --c-green: 18 60 44;
+  --c-gold: 217 174 85;
+  --bg-a: #123C2C;
+  --bg-b: #0B241A;
+  --bg-glow: #1b5a41;
+  --flake: rgba(255, 255, 255, 0.85);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-snow: 17 45 33;      /* dark green text */
+  --c-forest: 255 255 255; /* white panels */
+  --c-green: 226 238 230;
+  --c-gold: 160 118 28;    /* deeper gold so it reads on light */
+  --bg-a: #F4F8F3;
+  --bg-b: #DDEBE1;
+  --bg-glow: #FFFFFF;
+  --flake: rgba(40, 110, 90, 0.5);
+}
+
+html, body { min-height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 100%);
+  background-attachment: fixed;
+  background-color: var(--bg-b);
+  color: rgb(var(--c-snow));
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gold-frame {
+  border: 3px solid #D9AE55;
+  box-shadow: 0 0 0 4px rgba(217, 174, 85, 0.18), 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #E6C06F, #D9AE55 55%, #B98F3A);
+  color: #0B241A;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 6px 20px rgba(217, 174, 85, 0.35);
+  transition: transform 0.15s, filter 0.15s, opacity 0.15s;
+}
+.btn-gold:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-gold:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-red {
+  background: linear-gradient(180deg, #D23346, #B72435);
+  color: #FAF9F6;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 6px 20px rgba(183, 36, 53, 0.4);
+  transition: transform 0.15s, filter 0.15s, opacity 0.15s;
+}
+.btn-red:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-red:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.input {
+  width: 100%;
+  background: rgb(var(--c-snow) / 0.08);
+  border: 1px solid rgb(var(--c-gold) / 0.55);
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  color: rgb(var(--c-snow));
+  outline: none;
+}
+.input:focus { border-color: rgb(var(--c-gold)); box-shadow: 0 0 0 3px rgb(var(--c-gold) / 0.25); }
+.input::placeholder { color: rgb(var(--c-snow) / 0.45); }
+
+/* Snow */
+.snowflake {
+  position: fixed;
+  top: -10vh;
+  color: var(--flake);
+  pointer-events: none;
+  z-index: 40;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  user-select: none;
+}
+@keyframes snowfall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(360deg); opacity: 0.9; }
+}
+
+/* Christmas lights */
+.lights { display: flex; justify-content: space-around; pointer-events: none; }
+.bulb {
+  width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: glow 2.4s ease-in-out infinite;
+  position: relative;
+}
+.bulb::before {
+  content: ''; position: absolute; top: -5px; left: 3px; width: 4px; height: 5px; background: #333; border-radius: 1px;
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.45; box-shadow: 0 0 4px currentColor; }
+  50% { opacity: 1; box-shadow: 0 0 14px 3px currentColor; }
+}
+
+.wheel-spin { will-change: transform; }
+
+/* readable error text in the light theme */
+:root[data-theme='light'] .text-red-300 { color: #b42318; }
+:root[data-theme='light'] .gold-frame { box-shadow: 0 0 0 4px rgba(160, 118, 28, 0.16), 0 12px 32px rgba(17, 45, 33, 0.18); }
+
+.shake { animation: shake 0.5s ease-in-out infinite; }
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg) scale(1.05); }
+  75% { transform: rotate(6deg) scale(1.05); }
+}
